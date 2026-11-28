@@ -597,7 +597,7 @@
                             <h2 class="text-lg sm:text-xl font-bold text-slate-800">Data & Profil Siswa</h2>
                             <p class="text-xs text-slate-500">Kelola informasi murid terdaftar di kelas.</p>
                         </div>
-                        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto"><button onclick="openModalImpor()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 shadow transition"><i class="fa-solid fa-file-import"></i><span>Impor Banyak Siswa</span></button><button onclick="openModalSiswa()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow">
+                        <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto sm:items-center"><label id="siswa-kelas-quick-wrap" class="hidden text-[11px] font-bold text-slate-500 flex items-center gap-2">Kelas<select id="siswa-kelas-quick" onchange="changeKelasAktif(this.value)" class="bg-white border border-slate-200 text-xs rounded-lg px-3 py-2 font-bold text-indigo-700"></select></label><button id="btn-pindah-kelas" onclick="openModalPindah()" class="hidden w-full sm:w-auto bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow"><i class="fa-solid fa-right-left"></i><span>Pindah Kelas</span></button><button onclick="openModalImpor()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 shadow transition"><i class="fa-solid fa-file-import"></i><span>Impor Banyak Siswa</span></button><button onclick="openModalSiswa()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow">
                             <i class="fa-solid fa-user-plus"></i>
                             <span>Tambah Siswa Baru</span>
                         </button></div>
@@ -608,7 +608,7 @@
                             <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap">
                                 <thead class="bg-slate-50 text-slate-500 font-semibold border-b border-slate-100">
                                     <tr>
-                                        <th class="p-3 sm:p-4 w-10 text-center">No</th>
+                                        <th id="th-pilih-siswa" class="p-3 sm:p-4 w-8 text-center hidden"><input type="checkbox" id="chk-siswa-all" onchange="pindahPilihSemua(this)"></th><th class="p-3 sm:p-4 w-10 text-center">No</th>
                                         <th class="p-3 sm:p-4">NISN</th>
                                         <th class="p-3 sm:p-4">Nama Lengkap</th>
                                         <th class="p-3 sm:p-4">L/P</th>
@@ -830,12 +830,12 @@
                     <div class="bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold text-slate-800">Pusat Cetak Dokumen Administrasi</h2>
-                            <p class="text-xs text-slate-500">Pilih format dokumen resmi untuk dicetak atau diunduh ke PDF.</p>
+                            <p class="text-xs text-slate-500">Pilih dokumen resmi, lalu cetak atau unduh sebagai Word, Excel, atau PDF.</p>
                         </div>
-                        <button onclick="window.print()" class="w-full md:w-auto bg-indigo-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow">
+                        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto no-print"><button onclick="window.print()" class="w-full sm:w-auto bg-indigo-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow">
                             <i class="fa-solid fa-print"></i>
                             <span>Cetak Dokumen Ini</span>
-                        </button>
+                        </button><div class="relative"><button id="btn-unduh-cetak" onclick="toggleUnduhCetak(event)" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl flex items-center justify-center space-x-2 transition shadow"><i class="fa-solid fa-download"></i><span>Unduh Dokumen</span><i class="fa-solid fa-chevron-down text-[10px]"></i></button><div id="menu-unduh-cetak" class="hidden absolute right-0 mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg z-30 overflow-hidden"><button onclick="unduhCetak('doc')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><i class="fa-solid fa-file-word w-5 text-center text-blue-600"></i><span>Word (.doc)</span></button><button onclick="unduhCetak('xlsx')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><i class="fa-solid fa-file-excel w-5 text-center text-emerald-600"></i><span>Excel (.xlsx)</span></button><button onclick="unduhCetak('pdf')" class="w-full text-left px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-2"><i class="fa-solid fa-file-pdf w-5 text-center text-red-600"></i><span>PDF (.pdf)</span></button></div></div></div>
                     </div>
 
                     <!-- Tombol Navigasi Menu Cetak Dokumen (Termasuk Rekap Saran & Masukan Ortu Terhubung 2 Arah) -->
@@ -2373,10 +2373,14 @@
         function renderSiswa() {
             const tbody = document.getElementById('tbody-siswa');
             tbody.innerHTML = '';
+            const adm = currentRole === 'admin';
+            document.getElementById('th-pilih-siswa').classList.toggle('hidden', !adm);
+            document.getElementById('btn-pindah-kelas').classList.toggle('hidden', !adm);
             db.siswa.forEach((s, idx) => {
                 const tr = document.createElement('tr');
                 tr.className = 'hover:bg-slate-50 transition';
                 tr.innerHTML = `
+                    ${adm ? `<td class="p-3 sm:p-4 text-center"><input type="checkbox" class="chk-siswa" value="${s.id}" onchange="pindahUpdateCount()"></td>` : ''}
                     <td class="p-3 sm:p-4 text-center font-medium text-slate-500">${idx+1}</td>
                     <td class="p-3 sm:p-4 font-mono text-xs text-indigo-900">${s.nisn}</td>
                     <td class="p-3 sm:p-4 font-bold text-slate-800">${s.nama}</td>
@@ -2391,6 +2395,7 @@
                 `;
                 tbody.appendChild(tr);
             });
+            pindahUpdateCount();
         }
 
         function openModalSiswa(id = null) {
@@ -3243,7 +3248,7 @@ function renderPerilaku() {
                     </div>
                     <div>
                         <p>${db.config.kota}, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-                        <p class="mb-14">Guru Kelas</p>
+                        <p class="mb-14">${currentRole === 'guru_mapel' ? (me && me.mapel ? 'Guru ' + pnMapelNama(me.mapel) : 'Guru Mapel') : 'Guru Kelas'}</p>
                         <p class="font-bold underline">${db.config.guruNama}</p>
                         <p>NIP. ${db.config.guruNip}</p>
                     </div>
@@ -3725,7 +3730,8 @@ const PN_UAS_W = 1;                 // bobot UAS terhadap rerata nilai CP (1 : 1
 const PN_PRED = [[90,'Sangat baik','Menunjukkan penguasaan yang sangat baik dalam'],[80,'Baik','Menunjukkan penguasaan yang baik dalam'],[68,'Perlu bimbingan','Perlu bimbingan dalam'],[0,'Perlu bantuan','Perlu bantuan dalam']];
 let pnTersedia = true, pnSeq = 0;
 const pnS = { mapel: 'mtk', cp: null, tp: 'all' };
-const pnId = () => Date.now() * 10 + (pnSeq++ % 10);
+let pnLastId = 0;
+const pnId = () => (pnLastId = Math.max(Date.now() * 10, pnLastId + 1));
 const pnEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pnCps = (m) => (db.cptp || []).filter((c) => c.mapel === m).sort((a, b) => a.id - b.id);
 const pnNum = (v) => (v === '' || v == null || isNaN(Number(v))) ? null : Math.max(0, Math.min(100, Number(v)));
@@ -3837,7 +3843,7 @@ function pnRenderCp() {
     let h = pnTersedia ? '' : '<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold">Fitur ini belum aktif di database. Jalankan <code>update_v5_penilaian.sql</code> di Supabase SQL Editor, lalu muat ulang halaman.</div>';
     h += `<div class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm flex flex-col sm:flex-row gap-3 sm:items-end">
         <label class="text-[11px] font-bold text-slate-500 flex-1">Mata Pelajaran<select class="${SEL} w-full mt-1" onchange="pnPilih('mapel',this.value)">${pnOpts(pnS.mapel)}</select></label>
-        <button onclick="pnAddCp()" class="bg-indigo-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus mr-1"></i> Tambah CP</button></div>`;
+        ${dis ? '' : '<button onclick="pnOpenSalin()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-copy mr-1"></i> Salin dari semester/tahun lain</button>'}<button onclick="pnAddCp()" class="bg-indigo-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus mr-1"></i> Tambah CP</button></div>`;
     h += cps.map((c, i) => `<div class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm space-y-3">
         <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full">CP ${i + 1}</span>
         <button onclick="pnDelCp(${c.id})" class="text-red-500 hover:text-red-700 text-xs"><i class="fa-solid fa-trash"></i> Hapus CP</button></div>
@@ -3902,6 +3908,193 @@ function pnCetakHtml() {
 </script>
 
 <script>
+/* ===== UNDUH DOKUMEN CETAK: Word, Excel, PDF ===== */
+const CETAK_NAMA = { presensi: 'Presensi-Bulanan', 'presensi-semester': 'Presensi-Semester', hafalan: 'Hafalan', perilaku: 'Jurnal-Sikap', perkembangan: 'Catatan-Perkembangan', lnum: 'Literasi-Numerasi', nilai: 'Rekap-Nilai-Akhir', agenda: 'Agenda-KBM', saran: 'Rekap-Saran', siswa: 'Data-Siswa' };
+const cdTxt = (s) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+const cdLatin = (s) => cdTxt(s).replace(/[–—]/g, '-').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[^\x00-\xFF]/g, '');
+const cdEsc = (s) => cdTxt(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function cdName(ext) {
+    const k = CETAK_NAMA[window.currentDocTypeCetak] || 'Dokumen', kl = String((db.config && db.config.kelas) || '').replace(/[^\w-]+/g, '');
+    return `${k}${kl ? '_' + kl : ''}_${new Date().toISOString().slice(0, 10)}.${ext}`;
+}
+function cdSave(blob, name) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+/* Mengurai isi #print-area menjadi blok: teks, tabel, tanda tangan */
+function cdBlocks() {
+    const src = document.getElementById('print-area');
+    if (!src || !cdTxt(src.textContent)) return [];
+    const root = src.cloneNode(true), out = [];
+    root.querySelectorAll('.no-print,img,select,script,style').forEach((e) => e.remove());
+    const walk = (el) => Array.from(el.children).forEach((ch) => {
+        const tag = ch.tagName, tx = cdTxt(ch.textContent);
+        if (tag === 'TABLE') { out.push({ t: 'table', el: ch }); return; }
+        if (ch.classList.contains('grid') && ch.classList.contains('grid-cols-2') && !ch.querySelector('table')) {
+            out.push({ t: 'sign', cols: Array.from(ch.children).map((c) => Array.from(c.querySelectorAll('p')).map((p) => cdTxt(p.textContent))) }); return;
+        }
+        if (/^H[1-6]$/.test(tag) || tag === 'P') { if (tx) out.push({ t: 'text', text: tx, bold: /^H/.test(tag) || /font-(bold|extrabold)/.test(ch.className), center: !!ch.closest('.text-center') }); return; }
+        if (ch.querySelector('table,h1,h2,h3,h4,h5,h6,p')) walk(ch);
+        else if (tx) out.push({ t: 'text', text: tx, bold: false, center: !!ch.closest('.text-center') });
+    });
+    walk(root); return out;
+}
+function cdRows(tbl) {
+    const rows = Array.from(tbl.rows), isHead = (r) => r.parentNode.tagName === 'THEAD' || Array.from(r.cells).every((c) => c.tagName === 'TH');
+    const cell = (c, head) => ({ text: cdTxt(c.textContent), cs: c.colSpan || 1, rs: c.rowSpan || 1, head: head,
+        center: head || /text-center/.test(c.className), bold: head || /font-(bold|extrabold|semibold)/.test(c.className) });
+    return { head: rows.filter(isHead).map((r) => Array.from(r.cells).map((c) => cell(c, true))), body: rows.filter((r) => !isHead(r)).map((r) => Array.from(r.cells).map((c) => cell(c, false))) };
+}
+const cdMaxCols = (B) => Math.max(0, ...B.filter((b) => b.t === 'table').map((b) => { const r = b.el.rows[0]; return r ? Array.from(r.cells).reduce((n, c) => n + (c.colSpan || 1), 0) : 0; }));
+
+function cdWord(B) {
+    const land = cdMaxCols(B) > 7, gap = '<p style="margin:0">&nbsp;</p>';
+    let h = '';
+    B.forEach((b) => {
+        if (b.t === 'text') h += `<p style="margin:2pt 0;text-align:${b.center ? 'center' : 'left'};font-size:${b.bold ? 12 : 10}pt;${b.bold ? 'font-weight:bold;' : ''}">${cdEsc(b.text)}</p>`;
+        else if (b.t === 'table') {
+            const r = cdRows(b.el), cell = (c) => `<${c.head ? 'th' : 'td'} ${c.cs > 1 ? `colspan="${c.cs}"` : ''} ${c.rs > 1 ? `rowspan="${c.rs}"` : ''} style="border:1px solid #000;padding:3pt;font-size:9pt;${c.head ? 'background:#e5e7eb;' : ''}${c.bold ? 'font-weight:bold;' : ''}text-align:${c.center ? 'center' : 'left'};vertical-align:top">${cdEsc(c.text)}</${c.head ? 'th' : 'td'}>`;
+            h += '<table style="border-collapse:collapse;width:100%;margin:6pt 0">' + r.head.concat(r.body).map((row) => '<tr>' + row.map(cell).join('') + '</tr>').join('') + '</table>';
+        } else {
+            h += '<table style="width:100%;margin-top:24pt;border-collapse:collapse"><tr>' + b.cols.map((c) => '<td style="width:' + Math.floor(100 / b.cols.length) + '%;text-align:center;vertical-align:top;font-size:10pt">' +
+                c.map((x, i) => (i === 2 ? gap + gap + gap : '') + `<p style="margin:0">${cdEsc(x)}</p>`).join('') + '</td>').join('') + '</tr></table>';
+        }
+    });
+    const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokumen</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+<style>@page WordSection1{size:${land ? '29.7cm 21cm' : '21cm 29.7cm'};margin:1.5cm;mso-page-orientation:${land ? 'landscape' : 'portrait'}} div.WordSection1{page:WordSection1} body{font-family:Arial,sans-serif}</style></head><body><div class="WordSection1">${h}</div></body></html>`;
+    cdSave(new Blob(['\ufeff', doc], { type: 'application/msword;charset=utf-8' }), cdName('doc'));
+}
+function cdExcel(B) {
+    if (typeof XLSX === 'undefined') return alert('Pustaka Excel belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+    const tabel = B.filter((b) => b.t === 'table');
+    if (!tabel.length) return alert('Dokumen ini tidak berisi tabel untuk diunduh ke Excel.');
+    const judul = B.filter((b) => b.t === 'text').map((b) => [b.text]);
+    const ws = XLSX.utils.aoa_to_sheet(judul.length ? judul : [[]]);
+    let row = judul.length + 2;
+    tabel.forEach((t) => { XLSX.utils.sheet_add_dom(ws, t.el, { origin: 'A' + row, raw: true }); row = XLSX.utils.decode_range(ws['!ref']).e.r + 3; });
+    const rg = XLSX.utils.decode_range(ws['!ref']), w = [];
+    for (let c = 0; c <= rg.e.c; c++) { let m = 6; for (let r = judul.length + 1; r <= rg.e.r; r++) { const x = ws[XLSX.utils.encode_cell({ r: r, c: c })]; if (x && x.v != null) m = Math.max(m, Math.min(60, String(x.v).length + 2)); } w.push({ wch: m }); }
+    ws['!cols'] = w;
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Dokumen');
+    XLSX.writeFile(wb, cdName('xlsx'));
+}
+function cdLoad(src) { return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('Gagal memuat pustaka PDF. Periksa koneksi internet.')); document.head.appendChild(s); }); }
+async function cdPdf(B) {
+    if (!window.jspdf) {
+        await cdLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+        await cdLoad('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js');
+    }
+    const doc = new window.jspdf.jsPDF({ orientation: cdMaxCols(B) > 7 ? 'l' : 'p', unit: 'mm', format: 'a4' });
+    const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 12; let y = M + 4;
+    const need = (n) => { if (y + n > H - M) { doc.addPage(); y = M + 4; } };
+    B.forEach((b) => {
+        if (b.t === 'text') {
+            doc.setFont('helvetica', b.bold ? 'bold' : 'normal'); doc.setFontSize(b.bold ? 12 : 9.5);
+            doc.splitTextToSize(cdLatin(b.text), W - 2 * M).forEach((l) => { need(6); doc.text(l, b.center ? W / 2 : M, y, { align: b.center ? 'center' : 'left' }); y += b.bold ? 5.5 : 4.6; });
+        } else if (b.t === 'table') {
+            const r = cdRows(b.el), mk = (c) => ({ content: cdLatin(c.text), colSpan: c.cs, rowSpan: c.rs, styles: { halign: c.center ? 'center' : 'left', fontStyle: c.bold ? 'bold' : 'normal' } });
+            doc.autoTable({ head: r.head.map((row) => row.map(mk)), body: r.body.map((row) => row.map(mk)), startY: y + 2, margin: { left: M, right: M }, theme: 'grid',
+                styles: { fontSize: 8, cellPadding: 1.6, lineColor: [0, 0, 0], lineWidth: 0.1, textColor: 20, overflow: 'linebreak', valign: 'top' }, headStyles: { fillColor: [229, 231, 235], textColor: 20 } });
+            y = doc.lastAutoTable.finalY + 4;
+        } else {
+            need(45); y += 8; const cw = (W - 2 * M) / b.cols.length; let ymax = y;
+            b.cols.forEach((c, i) => { let yy = y; c.forEach((x, j) => { if (j === 2) yy += 16; doc.setFont('helvetica', j === 2 ? 'bold' : 'normal'); doc.setFontSize(9.5); doc.text(cdLatin(x), M + cw * i + cw / 2, yy, { align: 'center' }); yy += 5; }); ymax = Math.max(ymax, yy); });
+            y = ymax;
+        }
+    });
+    doc.save(cdName('pdf'));
+}
+async function unduhCetak(fmt) {
+    const m = document.getElementById('menu-unduh-cetak'); if (m) m.classList.add('hidden');
+    const B = cdBlocks(); if (!B.length) return alert('Belum ada dokumen yang ditampilkan. Pilih dokumen terlebih dahulu.');
+    try { if (fmt === 'doc') cdWord(B); else if (fmt === 'xlsx') cdExcel(B); else await cdPdf(B); }
+    catch (err) { console.error(err); alert('Gagal mengunduh: ' + (err.message || err)); }
+}
+function toggleUnduhCetak(e) { e.stopPropagation(); document.getElementById('menu-unduh-cetak').classList.toggle('hidden'); }
+document.addEventListener('click', () => { const m = document.getElementById('menu-unduh-cetak'); if (m) m.classList.add('hidden'); });
+</script>
+
+<script>
+/* ===== SALIN CP & TP  +  PINDAH KELAS ===== */
+function mdOpen(id, inner) {
+    let m = document.getElementById(id);
+    if (!m) { m = document.createElement('div'); m.id = id; m.className = 'fixed inset-0 bg-slate-900/50 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4'; document.body.appendChild(m); }
+    m.innerHTML = `<div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-3 max-h-[92vh] overflow-y-auto">${inner}</div>`; m.classList.remove('hidden');
+}
+const mdClose = (id) => { const m = document.getElementById(id); if (m) m.classList.add('hidden'); };
+const mdBtns = (tutup, aksi, label) => `<div class="flex justify-end gap-2 pt-2"><button onclick="mdClose('${tutup}')" class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-100 text-slate-700">Batal</button><button onclick="${aksi}" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 text-white">${label}</button></div>`;
+const MD_SEL = 'mt-1 w-full bg-slate-50 border border-slate-200 text-sm rounded-xl px-3 py-2.5';
+
+/* ---------- Salin CP & TP dari semester / kelas / tahun lain ---------- */
+let pnSalinGrup = {};
+async function pnOpenSalin() {
+    if (!pnTersedia) return alert('Fitur ini belum aktif di database. Jalankan update_v5_penilaian.sql terlebih dahulu.');
+    const L = pnLock(); if (L !== null) { if (!L) return; pnS.mapel = L; }
+    try {
+        const [a, b] = await Promise.all([sb.from('cp_tp').select('id,kelas_id,semester,cp,tps').eq('mapel', pnS.mapel), sb.from('kelas').select('id,nama,ta_id')]);
+        if (a.error) throw a.error;
+        const kn = {}; (b.data || []).forEach((k) => { kn[k.id] = k; });
+        pnSalinGrup = {};
+        (a.data || []).forEach((r) => { if (r.kelas_id === activeKelasId && r.semester === viewSem) return; (pnSalinGrup[r.kelas_id + '|' + r.semester] = pnSalinGrup[r.kelas_id + '|' + r.semester] || []).push(r); });
+        const lab = (key) => { const [k, s] = key.split('|'), kk = kn[k]; return { same: k === activeKelasId, t: `${kk ? taNama(kk.ta_id) + ' • ' + kk.nama : 'Kelas lain'} • Semester ${s} — ${pnSalinGrup[key].length} CP` }; };
+        const keys = Object.keys(pnSalinGrup).map((k) => Object.assign({ k: k }, lab(k))).sort((x, y) => (y.same - x.same) || y.t.localeCompare(x.t));
+        if (!keys.length) return alert('Belum ada CP & TP untuk mapel ini di semester, kelas, atau tahun ajaran lain yang bisa disalin.');
+        mdOpen('modal-salin-cp', `<h3 class="font-bold text-slate-800">Salin CP &amp; TP — ${pnEsc(pnMapelNama(pnS.mapel))}</h3>
+            <p class="text-xs text-slate-500">Hanya teks CP dan TP yang disalin. Nilai siswa tidak ikut. Salinan ditambahkan ke daftar CP semester ini dan bisa diedit.</p>
+            <label class="block text-xs font-semibold text-slate-600">Salin dari<select id="salin-sumber" class="${MD_SEL}">${keys.map((x) => `<option value="${pnEsc(x.k)}">${pnEsc(x.t)}</option>`).join('')}</select></label>` + mdBtns('modal-salin-cp', 'pnProsesSalin()', 'Salin Sekarang'));
+    } catch (err) { alert('Gagal memuat sumber salinan: ' + (err.message || err)); }
+}
+function pnProsesSalin() {
+    const rows = (pnSalinGrup[document.getElementById('salin-sumber').value] || []).slice().sort((x, y) => x.id - y.id);
+    if (!rows.length) return;
+    const ada = pnCps(pnS.mapel).length;
+    if (ada && !confirm(`Mapel ini sudah memiliki ${ada} CP di semester ini. ${rows.length} CP salinan akan DITAMBAHKAN di bawahnya. Lanjutkan?`)) return;
+    db.cptp = db.cptp || [];
+    let nTp = 0;
+    rows.forEach((r) => { const tps = (r.tps || []).map((t) => { nTp++; return { id: pnId(), t: t.t || '' }; }); db.cptp.push({ id: pnId(), mapel: pnS.mapel, cp: r.cp || '', tps: tps, urut: 0 }); });
+    mdClose('modal-salin-cp'); pnRenderCp(); syncToCloud();
+    alert(`${rows.length} CP dan ${nTp} TP berhasil disalin.`);
+}
+
+/* ---------- Pindah kelas (Admin) ---------- */
+const pindahIds = () => Array.from(document.querySelectorAll('.chk-siswa:checked')).map((c) => Number(c.value));
+function pindahUpdateCount() {
+    const n = pindahIds().length, b = document.getElementById('btn-pindah-kelas'), all = document.getElementById('chk-siswa-all');
+    if (b) b.querySelector('span').textContent = n ? `Pindah Kelas (${n})` : 'Pindah Kelas';
+    if (all) { const t = document.querySelectorAll('.chk-siswa').length; all.checked = n > 0 && n === t; }
+}
+function pindahPilihSemua(el) { document.querySelectorAll('.chk-siswa').forEach((c) => { c.checked = el.checked; }); pindahUpdateCount(); }
+function openModalPindah() {
+    const ids = pindahIds();
+    if (!ids.length) return alert('Centang dulu siswa yang akan dipindahkan (kotak di sebelah kiri nama).');
+    const tujuan = kelasList.filter((k) => k.id !== activeKelasId);
+    if (!tujuan.length) return alert('Belum ada kelas lain pada tahun ajaran ini. Buat kelasnya dulu di menu Kelola Pengguna & Kelas.');
+    const nama = ids.map((i) => (db.siswa.find((s) => s.id === i) || {}).nama).filter(Boolean);
+    mdOpen('modal-pindah', `<h3 class="font-bold text-slate-800">Pindah Kelas</h3>
+        <p class="text-xs text-slate-600"><b>${ids.length} siswa</b>: ${pnEsc(nama.slice(0, 6).join(', '))}${nama.length > 6 ? ' dan ' + (nama.length - 6) + ' lainnya' : ''}</p>
+        <label class="block text-xs font-semibold text-slate-600">Pindah ke kelas<select id="pindah-tujuan" class="${MD_SEL}">${tujuan.map((k) => `<option value="${k.id}">${pnEsc(k.nama)}</option>`).join('')}</select></label>
+        <p class="text-[11px] text-slate-500">Data siswa (presensi, nilai, hafalan, perilaku, dan lainnya) ikut pindah ke kelas tujuan. Hanya bisa berpindah di dalam tahun ajaran yang sama.</p>` + mdBtns('modal-pindah', 'prosesPindah()', 'Pindahkan'));
+}
+async function prosesPindah() {
+    const ids = pindahIds(), sel = document.getElementById('pindah-tujuan'), tujuan = sel.value, namaK = sel.options[sel.selectedIndex].text;
+    if (!ids.length || !tujuan) return;
+    if (!confirm(`Pindahkan ${ids.length} siswa ke kelas ${namaK}?`)) return;
+    try {
+        if (dirty) await runSync(false);
+        const { data, error } = await sb.rpc('pindah_kelas', { p_siswa_ids: ids, p_kelas_tujuan: tujuan });
+        if (error) throw error;
+        mdClose('modal-pindah');
+        await loadKelasData(activeKelasId); renderAll(); hideDeniedButtons();
+        alert(`${data} siswa dipindahkan ke kelas ${namaK}.`);
+    } catch (err) {
+        const m = String((err && err.message) || err);
+        alert('Gagal memindahkan: ' + (err && err.code === '23505' ? 'ada NISN yang sama di kelas tujuan.' : /does not exist|schema cache|Could not find/i.test(m) ? 'fungsi belum terpasang. Jalankan update_v8_pindah_kelas_agama.sql di Supabase.' : m));
+    }
+}
+</script>
+
+<script>
     /* ==========================================================================
        LENTERA KELAS — LAPISAN SUPABASE (login, peran, penyimpanan data)
        Antarmuka lama tetap memakai objek `db`; lapisan ini memuat & menyimpannya
@@ -3909,8 +4102,8 @@ function pnCetakHtml() {
        ========================================================================== */
 
     // >>> ISI DUA BARIS INI (Supabase > Project Settings > API) <<<
-    const SUPABASE_URL      = 'https://vgrfhlrgklwgdwdzfzhl.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_x_RkHcaiYsWmRioIqu2Xwg_5_gfmipi';   // kunci "anon / public", BUKAN service_role
+    const SUPABASE_URL      = 'https://GANTI-DENGAN-PROJECT-ANDA.supabase.co';
+    const SUPABASE_ANON_KEY = 'GANTI-DENGAN-ANON-PUBLIC-KEY';   // kunci "anon / public", BUKAN service_role
 
     const LOGO_SEKOLAH = 'data:image/png;base64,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';
 
@@ -3927,7 +4120,7 @@ function pnCetakHtml() {
         perilaku: ['openModalPerilaku', 'savePerilaku', 'deletePerilaku'],
         perkembangan: ['openModalPerkembangan', 'savePerkembangan', 'deletePerkembangan'],
         agenda: ['openModalAgenda', 'saveAgenda', 'deleteAgenda'],
-        nilai: ['openModalNilai', 'saveNilai', 'pnSet', 'pnAddCp', 'pnCpText', 'pnDelCp', 'pnAddTp', 'pnTpText', 'pnDelTp', 'pnImpor'],
+        nilai: ['openModalNilai', 'saveNilai', 'pnSet', 'pnAddCp', 'pnCpText', 'pnDelCp', 'pnAddTp', 'pnTpText', 'pnDelTp', 'pnImpor', 'pnOpenSalin', 'pnProsesSalin'],
         perangkat: ['openModalPerangkat', 'savePerangkat', 'deletePerangkat'],
         saran: ['openModalTanggapan', 'saveTanggapan'],
         lnum: ['lnCycle', 'lnSetLevel', 'lnSetAll', 'lnSaveCatatan']
@@ -4190,6 +4383,7 @@ function pnCetakHtml() {
         const sel = $('select-kelas-aktif');
         sel.innerHTML = kelasList.map((k) => `<option value="${k.id}" ${k.id === activeKelasId ? 'selected' : ''}>${esc(k.nama)}</option>`).join('');
         sel.classList.toggle('hidden', !(me && me.role !== 'guru_kelas' && kelasList.length > 0));
+        const q = $('siswa-kelas-quick'); if (q) { q.innerHTML = sel.innerHTML; $('siswa-kelas-quick-wrap').classList.toggle('hidden', sel.classList.contains('hidden')); }
         refreshBar();
     }
 
@@ -4328,12 +4522,15 @@ function pnCetakHtml() {
         }));
     }
     function hideDeniedButtons() {
+        // Bisa menyembunyikan DAN menampilkan kembali tombol, sesuai hak akses saat ini
+        // (mis. setelah ganti periode, ganti kelas, atau keluar lalu masuk dengan akun lain).
         const denied = new Set();
         Object.keys(DOMAIN_FUNCS).forEach((dom) => { if (!roleCanWrite(dom)) DOMAIN_FUNCS[dom].forEach((n) => denied.add(n)); });
-        if (currentRole === 'siswa' || !denied.size) return;
         document.querySelectorAll('#main-app [onclick]').forEach((el) => {
             const m = /^\s*(openModal\w*|delete\w*|edit\w*|setAllHadir)\(/.exec(el.getAttribute('onclick') || '');
-            if (m && denied.has(m[1])) el.style.display = 'none';
+            if (!m) return;
+            if (currentRole !== 'siswa' && denied.has(m[1])) { el.style.display = 'none'; el.dataset.deniedHidden = '1'; }
+            else if (el.dataset.deniedHidden) { el.style.display = ''; delete el.dataset.deniedHidden; }
         });
     }
     function buildMenuForRole() {
