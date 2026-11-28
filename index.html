@@ -276,9 +276,13 @@
                                 <i class="fa-solid fa-calculator w-5"></i>
                                 <span>Hafalan Perkalian</span>
                             </button>
+                            <button onclick="switchTab('cptp')" id="nav-cptp" data-roles="admin,kepsek,guru_kelas,guru_mapel" class="nav-item w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                                <i class="fa-solid fa-list-check w-5"></i>
+                                <span>Input CP &amp; TP</span>
+                            </button>
                             <button onclick="switchTab('nilai')" id="nav-nilai" data-roles="admin,kepsek,guru_kelas,guru_mapel" class="nav-item w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
                                 <i class="fa-solid fa-award w-5"></i>
-                                <span>Leger Nilai Raport</span>
+                                <span>Penilaian</span>
                             </button>
                             <button onclick="switchTab('perangkat')" id="nav-perangkat" data-roles="admin,kepsek,guru_kelas,guru_mapel" class="nav-item w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
                                 <i class="fa-solid fa-folder-open w-5"></i>
@@ -803,49 +807,8 @@
                     </div>
                 </section>
 
-                <section id="tab-nilai" class="tab-content hidden space-y-4 sm:space-y-6">
-                    <div class="bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-slate-200/70 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-bold text-slate-800">Leger Nilai Raport Semester SD</h2>
-                            <p class="text-xs text-slate-500">Salinan nilai akhir Rapor siswa per mata pelajaran kurikulum SD (termasuk Bahasa Inggris & Koding).</p>
-                        </div>
-                        <div class="flex items-center space-x-2 bg-slate-50 border border-slate-200 p-2 rounded-xl">
-                            <label class="text-xs font-bold text-slate-600">Pilih Semester:</label>
-                            <select id="select-semester-nilai" disabled title="Mengikuti pilihan periode di header" onchange="changeSemesterNilai(this.value)" class="bg-white border border-slate-200 text-xs rounded-lg px-3 py-1.5 font-bold text-indigo-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
-                                <option value="Ganjil">Semester 1 (Ganjil)</option>
-                                <option value="Genap">Semester 2 (Genap)</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="bg-white/95 backdrop-blur-md rounded-3xl border border-slate-200/70 shadow-sm overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs sm:text-sm whitespace-nowrap">
-                                <thead class="bg-indigo-900 text-white font-semibold border-b border-slate-100">
-                                    <tr>
-                                        <th class="p-3 w-10 text-center">No</th>
-                                        <th class="p-3">Nama Siswa</th>
-                                        <th class="p-3 text-center">PAIBP</th>
-                                        <th class="p-3 text-center">Pancasila</th>
-                                        <th class="p-3 text-center">B. Indo</th>
-                                        <th class="p-3 text-center">MTK</th>
-                                        <th class="p-3 text-center">IPAS</th>
-                                        <th class="p-3 text-center">PJOK</th>
-                                        <th class="p-3 text-center">Seni</th>
-                                        <th class="p-3 text-center">B. Inggris</th>
-                                        <th class="p-3 text-center">Koding</th>
-                                        <th class="p-3 text-center bg-indigo-800 text-amber-300 font-extrabold">Rata-Rata Rapor</th>
-                                        <th class="p-3 text-center">Predikat</th>
-                                        <th class="p-3 text-center">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="tbody-nilai" class="divide-y divide-slate-100">
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </section>
-
+                <section id="tab-nilai" class="tab-content hidden space-y-4 sm:space-y-6"><div class="bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-slate-200/70 shadow-sm"><h2 class="text-lg sm:text-xl font-bold text-slate-800">Penilaian Mata Pelajaran</h2><p class="text-xs text-slate-500">Pilih mapel, CP, lalu TP yang ingin diisi nilainya. Data tersimpan otomatis ke Supabase.</p></div><div id="pn-box" class="space-y-4"></div></section>
+                <section id="tab-cptp" class="tab-content hidden space-y-4 sm:space-y-6"><div class="bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-slate-200/70 shadow-sm"><h2 class="text-lg sm:text-xl font-bold text-slate-800">Input CP &amp; TP</h2><p class="text-xs text-slate-500">Susun Capaian Pembelajaran (CP) dan Tujuan Pembelajaran (TP) per mata pelajaran. Berlaku untuk semester yang sedang dibuka.</p></div><div id="cptp-box" class="space-y-4"></div></section>
                 <section id="tab-perangkat" class="tab-content hidden space-y-4 sm:space-y-6">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-slate-200/70 shadow-sm">
                         <div>
@@ -902,7 +865,7 @@
                         </button>
                         <button onclick="renderCetak('nilai')" class="p-3 bg-white border hover:border-indigo-500 rounded-xl text-center transition shadow-sm font-medium text-xs text-slate-700">
                             <i class="fa-solid fa-award text-lg text-emerald-500 block mb-1"></i>
-                            <span>Leger Nilai Raport</span>
+                            <span>Rekap Nilai Akhir &amp; Deskripsi</span>
                         </button>
                         <button onclick="renderCetak('agenda')" class="p-3 bg-white border hover:border-indigo-500 rounded-xl text-center transition shadow-sm font-medium text-xs text-slate-700">
                             <i class="fa-solid fa-book-open-reader text-lg text-blue-500 block mb-1"></i>
@@ -2020,6 +1983,8 @@
             if (tabId === 'rekapan-siswa') renderPortalSiswa();
             if (tabId === 'saran-ortu') renderSaranList();
             if (tabId === 'cetak') renderCetak('presensi');
+            if (tabId === 'nilai') pnRender();
+            if (tabId === 'cptp') pnRenderCp();
         }
 
         function renderAll() {
@@ -2177,7 +2142,8 @@
                 }
             });
             let rerata = countNilai ? (totalNilai / countNilai).toFixed(1) : '0.0';
-            document.getElementById('stat-rerata-kelas').innerText = rerata;
+            const _pr = (typeof pnRerataKelas === 'function') ? pnRerataKelas() : null;
+            document.getElementById('stat-rerata-kelas').innerText = _pr !== null ? _pr : rerata;
 
             const unrepliedCount = db.saran.filter(s => !s.tanggapan).length;
             const elSaranCount = document.getElementById('dash-saran-count');
@@ -3577,60 +3543,7 @@ function renderPerilaku() {
                     </table>
                 `;
             } else if (docType === 'nilai') {
-                let currentSem = currentSemesterNilai || 'Ganjil';
-                if (!db.nilai) db.nilai = { "Ganjil": {}, "Genap": {} };
-                let semNilai = db.nilai[currentSem] || {};
-
-                let rows = db.siswa.map((s, idx) => {
-                    let n = semNilai[s.id] || { pai: 0, pancasila: 0, bind: 0, mtk: 0, ipas: 0, pjok: 0, seni: 0, bing: 0, koding: 0 };
-                    let total = (n.pai||0)+(n.pancasila||0)+(n.bind||0)+(n.mtk||0)+(n.ipas||0)+(n.pjok||0)+(n.seni||0)+(n.bing||0)+(n.koding||0);
-                    let avg = Math.round(total / 9);
-                    let pred = avg >= 90 ? 'A' : (avg >= 80 ? 'B' : (avg >= 70 ? 'C' : 'D'));
-                    return `
-                        <tr class="border-b text-center">
-                            <td class="p-2 border border-slate-300">${idx+1}</td>
-                            <td class="p-2 border border-slate-300 text-left font-bold">${s.nama}</td>
-                            <td class="p-2 border border-slate-300">${n.pai||0}</td>
-                            <td class="p-2 border border-slate-300">${n.pancasila||0}</td>
-                            <td class="p-2 border border-slate-300">${n.bind||0}</td>
-                            <td class="p-2 border border-slate-300">${n.mtk||0}</td>
-                            <td class="p-2 border border-slate-300">${n.ipas||0}</td>
-                            <td class="p-2 border border-slate-300">${n.pjok||0}</td>
-                            <td class="p-2 border border-slate-300">${n.seni||0}</td>
-                            <td class="p-2 border border-slate-300 font-semibold text-emerald-700">${n.bing||0}</td>
-                            <td class="p-2 border border-slate-300 font-semibold text-purple-700">${n.koding||0}</td>
-                            <td class="p-2 border border-slate-300 font-extrabold bg-slate-50">${avg}</td>
-                            <td class="p-2 border border-slate-300 font-bold">${pred}</td>
-                        </tr>
-                    `;
-                }).join('');
-
-                bodyContent = `
-                    <div class="text-center mb-4">
-                        <h3 class="font-bold text-sm uppercase text-slate-800">LEGER NILAI RAPORT SEMESTER SD</h3>
-                        <p class="text-xs text-slate-600">Kelas: ${db.config.kelas} | Semester: ${currentSem} | Tahun Ajaran: ${db.config.ta}</p>
-                    </div>
-                    <table class="w-full text-xs text-left border-collapse border border-slate-300">
-                        <thead>
-                            <tr class="bg-indigo-900 text-white font-bold text-center">
-                                <th class="p-2 border border-slate-300 w-8">No</th>
-                                <th class="p-2 border border-slate-300 text-left">Nama Siswa</th>
-                                <th class="p-2 border border-slate-300">PAIBP</th>
-                                <th class="p-2 border border-slate-300">Pancasila</th>
-                                <th class="p-2 border border-slate-300">B. Indo</th>
-                                <th class="p-2 border border-slate-300">MTK</th>
-                                <th class="p-2 border border-slate-300">IPAS</th>
-                                <th class="p-2 border border-slate-300">PJOK</th>
-                                <th class="p-2 border border-slate-300">Seni</th>
-                                <th class="p-2 border border-slate-300">B. Inggris</th>
-                                <th class="p-2 border border-slate-300">Koding</th>
-                                <th class="p-2 border border-slate-300">Rerata</th>
-                                <th class="p-2 border border-slate-300">Predikat</th>
-                            </tr>
-                        </thead>
-                        <tbody>${rows}</tbody>
-                    </table>
-                `;
+                bodyContent = pnCetakHtml();
             } else if (docType === 'saran') {
                 let listSaran = db.saran || [];
                 let judulSub = "LAPORAN REKAPITULASI SARAN & MASUKAN ORANG TUA (SEMUA SISWA)";
@@ -3772,6 +3685,182 @@ function renderPerilaku() {
     </script>
 
     <script>
+/* ===== PENILAIAN (per Mapel/CP/TP) & INPUT CP-TP ===== */
+const PN_MAPEL = [['pai','PAIBP'],['pancasila','Pendidikan Pancasila'],['bind','Bahasa Indonesia'],['mtk','Matematika'],['ipas','IPAS'],['pjok','PJOK'],['seni','Seni'],['bing','Bahasa Inggris'],['koding','Koding & KA']];
+const PN_W = { tugas: 1, uh: 2 };   // perbandingan rata-rata Tugas : UH  (ubah di sini bila perlu)
+const PN_UAS_W = 1;                 // bobot UAS terhadap rerata nilai CP (1 : 1)
+const PN_PRED = [[90,'Sangat baik','Menunjukkan penguasaan yang sangat baik dalam'],[80,'Baik','Menunjukkan penguasaan yang baik dalam'],[68,'Perlu bimbingan','Perlu bimbingan dalam'],[0,'Perlu bantuan','Perlu bantuan dalam']];
+let pnTersedia = true, pnSeq = 0;
+const pnS = { mapel: 'mtk', cp: null, tp: 'all' };
+const pnId = () => Date.now() * 10 + (pnSeq++ % 10);
+const pnEsc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pnCps = (m) => (db.cptp || []).filter((c) => c.mapel === m).sort((a, b) => a.id - b.id);
+const pnNum = (v) => (v === '' || v == null || isNaN(Number(v))) ? null : Math.max(0, Math.min(100, Number(v)));
+const pnAvg = (a) => { a = a.filter((x) => x !== null); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : null; };
+const pnF = (v) => v === null ? '–' : Math.round(v);
+const pnPred = (n) => PN_PRED.find((p) => Math.round(n) >= p[0]);
+const pnMapelNama = (m) => (PN_MAPEL.find((x) => x[0] === m) || [0, m])[1];
+function pnRec(m, sid, mk) {
+    let r = db.pn && db.pn[m] && db.pn[m][sid];
+    if (!r && mk) { db.pn = db.pn || {}; db.pn[m] = db.pn[m] || {}; r = db.pn[m][sid] = { tp: {} }; }
+    return r;
+}
+function pnNA(r, tpId) {
+    const e = r && r.tp && r.tp[tpId]; if (!e) return null;
+    const t = pnAvg((e.t || []).map(pnNum)), uh = pnNum(e.uh); let s = 0, w = 0;
+    if (t !== null) { s += t * PN_W.tugas; w += PN_W.tugas; }
+    if (uh !== null) { s += uh * PN_W.uh; w += PN_W.uh; }
+    return w ? s / w : null;
+}
+const pnCpVal = (r, cp) => pnAvg((cp.tps || []).map((t) => pnNA(r, t.id)));
+function pnFinal(m, sid) {
+    const r = pnRec(m, sid), rc = pnAvg(pnCps(m).map((c) => pnCpVal(r, c))), u = r ? pnNum(r.uas) : null;
+    if (rc === null) return u; if (u === null) return rc;
+    return (rc + u * PN_UAS_W) / (1 + PN_UAS_W);
+}
+function pnRerataKelas() {
+    let tot = 0, n = 0;
+    (db.siswa || []).forEach((s) => { const a = PN_MAPEL.map((m) => pnFinal(m[0], s.id)).filter((v) => v !== null); if (a.length) { tot += a.reduce((x, y) => x + y, 0) / a.length; n++; } });
+    return n ? (tot / n).toFixed(1) : null;
+}
+const pnOpts = (sel) => PN_MAPEL.map((m) => `<option value="${m[0]}" ${m[0] === sel ? 'selected' : ''}>${m[1]}</option>`).join('');
+const SEL = 'bg-white border border-slate-200 text-xs rounded-lg px-3 py-2 font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 max-w-full';
+const INP = 'w-14 text-center border border-slate-200 rounded-md py-1 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:bg-slate-100';
+
+function renderNilai() { pnRender(); renderDashboardStats(); }
+function pnPilih(k, v) {
+    if (k === 'mapel') { pnS.mapel = v; pnS.cp = null; pnS.tp = 'all'; }
+    else if (k === 'cp') { pnS.cp = Number(v); pnS.tp = 'all'; } else pnS.tp = v;
+    if (activeTab === 'cptp') pnRenderCp(); else pnRender();
+}
+function pnRender() {
+    const box = document.getElementById('pn-box'); if (!box) return;
+    const can = roleCanWrite('nilai'), cps = pnCps(pnS.mapel);
+    if (!cps.find((c) => c.id === pnS.cp)) pnS.cp = cps.length ? cps[0].id : null;
+    const cp = cps.find((c) => c.id === pnS.cp);
+    if (cp && pnS.tp !== 'all' && !cp.tps.find((t) => String(t.id) === String(pnS.tp))) pnS.tp = 'all';
+    let h = pnTersedia ? '' : '<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold">Fitur penilaian belum aktif di database. Jalankan <code>update_v5_penilaian.sql</code> di Supabase SQL Editor, lalu muat ulang halaman.</div>';
+    h += `<div class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label class="text-[11px] font-bold text-slate-500">Mata Pelajaran<select class="${SEL} w-full mt-1" onchange="pnPilih('mapel',this.value)">${pnOpts(pnS.mapel)}</select></label>
+        <label class="text-[11px] font-bold text-slate-500">Capaian Pembelajaran (CP)<select class="${SEL} w-full mt-1" onchange="pnPilih('cp',this.value)">${cps.length ? cps.map((c, i) => `<option value="${c.id}" ${c.id === pnS.cp ? 'selected' : ''}>CP ${i + 1} — ${pnEsc((c.cp || '(belum diisi)').slice(0, 60))}</option>`).join('') : '<option>Belum ada CP</option>'}</select></label>
+        <label class="text-[11px] font-bold text-slate-500">Tujuan Pembelajaran (TP)<select class="${SEL} w-full mt-1" onchange="pnPilih('tp',this.value)"><option value="all">Semua TP dalam CP ini</option>${cp ? cp.tps.map((t, i) => `<option value="${t.id}" ${String(t.id) === String(pnS.tp) ? 'selected' : ''}>TP ${i + 1} — ${pnEsc((t.t || '').slice(0, 50))}</option>`).join('') : ''}</select></label></div>`;
+    if (!cp) {
+        h += `<div class="p-6 bg-white rounded-3xl border border-slate-200 text-sm text-slate-600 text-center">Belum ada CP untuk <b>${pnMapelNama(pnS.mapel)}</b> pada semester ini.<br><button onclick="switchTab('cptp')" class="mt-3 bg-indigo-900 text-white text-xs font-semibold px-4 py-2 rounded-xl">Isi CP &amp; TP dulu</button></div>`;
+        box.innerHTML = h; return;
+    }
+    const tps = pnS.tp === 'all' ? cp.tps : cp.tps.filter((t) => String(t.id) === String(pnS.tp));
+    const num = (t) => cp.tps.indexOf(t) + 1, th = 'p-2 border border-slate-200 text-center';
+    let hd1 = `<th rowspan="2" class="${th}">No</th><th rowspan="2" class="${th} text-left sticky left-0 bg-indigo-900">Nama Siswa</th>` + tps.map((t) => `<th colspan="6" class="${th}" title="${pnEsc(t.t)}">TP ${num(t)}</th>`).join('') + `<th rowspan="2" class="${th} bg-emerald-700">Nilai CP</th><th rowspan="2" class="${th} bg-purple-700">UAS</th>`;
+    let hd2 = tps.map(() => ['T1', 'T2', 'T3', 'T4', 'UH', 'NA'].map((x) => `<th class="${th} font-semibold">${x}</th>`).join('')).join('');
+    const inp = (v, a) => `<td class="p-1 border border-slate-100 text-center"><input type="number" min="0" max="100" step="any" inputmode="decimal" class="${INP}" value="${v == null ? '' : v}" ${can ? '' : 'disabled'} onchange="${a}"></td>`;
+    const rows = db.siswa.map((s, idx) => {
+        const r = pnRec(pnS.mapel, s.id) || { tp: {} };
+        const cells = tps.map((t) => {
+            const e = (r.tp && r.tp[t.id]) || { t: [], uh: null };
+            return [0, 1, 2, 3].map((i) => inp(e.t && e.t[i], `pnSet(${s.id},${t.id},'t',${i},this)`)).join('') + inp(e.uh, `pnSet(${s.id},${t.id},'uh',0,this)`) +
+                `<td id="pn-na-${s.id}-${t.id}" class="p-2 border border-slate-100 text-center font-bold bg-indigo-50 text-indigo-900">${pnF(pnNA(r, t.id))}</td>`;
+        }).join('');
+        return `<tr class="hover:bg-slate-50"><td class="p-2 text-center text-slate-500 border border-slate-100">${idx + 1}</td><td class="p-2 font-bold text-slate-800 border border-slate-100 sticky left-0 bg-white">${pnEsc(s.nama)}</td>${cells}<td id="pn-cp-${s.id}" class="p-2 text-center font-extrabold bg-emerald-50 text-emerald-800 border border-slate-100">${pnF(pnCpVal(r, cp))}</td>${inp(r.uas, `pnSet(${s.id},0,'uas',0,this)`)}</tr>`;
+    }).join('');
+    h += `<div class="bg-white/95 rounded-3xl border border-slate-200/70 shadow-sm overflow-hidden"><div class="px-4 pt-3 text-[11px] text-slate-500">T1–T4 = nilai tugas · UH = ulangan harian · NA = nilai akhir TP = (rata-rata tugas × ${PN_W.tugas} + UH × ${PN_W.uh}) ÷ ${PN_W.tugas + PN_W.uh} · Nilai CP = rata-rata NA semua TP dalam CP. Kolom boleh dikosongkan.</div>
+        <div class="overflow-x-auto p-3"><table class="text-xs whitespace-nowrap border-collapse"><thead class="bg-indigo-900 text-white"><tr>${hd1}</tr><tr>${hd2}</tr></thead><tbody>${rows || '<tr><td class="p-4 text-slate-500">Belum ada data siswa.</td></tr>'}</tbody></table></div></div>
+        <div class="bg-white/95 rounded-3xl border border-slate-200/70 shadow-sm overflow-hidden"><div class="px-4 pt-3 font-bold text-sm text-slate-800">Rekapan Nilai CP — ${pnMapelNama(pnS.mapel)}</div><div id="pn-rekap" class="overflow-x-auto p-3"></div></div>`;
+    box.innerHTML = h; pnRekap();
+}
+function pnRekap() {
+    const el = document.getElementById('pn-rekap'); if (!el) return;
+    const cps = pnCps(pnS.mapel), m = pnS.mapel, th = 'p-2 border border-slate-200 text-center';
+    el.innerHTML = `<table class="text-xs whitespace-nowrap border-collapse w-full"><thead class="bg-slate-800 text-white"><tr><th class="${th}">No</th><th class="${th} text-left">Nama Siswa</th>${cps.map((c, i) => `<th class="${th}" title="${pnEsc(c.cp)}">CP ${i + 1}</th>`).join('')}<th class="${th}">Rerata CP</th><th class="${th}">UAS</th><th class="${th} bg-indigo-700">Nilai Akhir</th><th class="${th}">Predikat</th></tr></thead><tbody>` +
+        db.siswa.map((s, idx) => {
+            const r = pnRec(m, s.id), f = pnFinal(m, s.id), rc = pnAvg(cps.map((c) => pnCpVal(r, c))), td = 'p-2 border border-slate-100 text-center';
+            return `<tr><td class="${td}">${idx + 1}</td><td class="p-2 border border-slate-100 font-bold">${pnEsc(s.nama)}</td>${cps.map((c) => `<td class="${td}">${pnF(pnCpVal(r, c))}</td>`).join('')}<td class="${td}">${pnF(rc)}</td><td class="${td}">${pnF(r && pnNum(r.uas) !== null ? pnNum(r.uas) : null)}</td><td class="${td} font-extrabold bg-indigo-50 text-indigo-900">${pnF(f)}</td><td class="${td}">${f === null ? '–' : pnPred(f)[1]}</td></tr>`;
+        }).join('') + '</tbody></table>';
+}
+function pnSet(sid, tpId, kind, i, el) {
+    const v = pnNum(el.value); if (v !== null) el.value = v; else el.value = '';
+    const r = pnRec(pnS.mapel, sid, true);
+    if (kind === 'uas') r.uas = v;
+    else { const e = r.tp[tpId] = r.tp[tpId] || { t: [null, null, null, null], uh: null }; if (kind === 't') e.t[i] = v; else e.uh = v; }
+    const cp = pnCps(pnS.mapel).find((c) => c.id === pnS.cp);
+    if (cp) {
+        cp.tps.forEach((t) => { const c = document.getElementById(`pn-na-${sid}-${t.id}`); if (c) c.textContent = pnF(pnNA(r, t.id)); });
+        const c2 = document.getElementById('pn-cp-' + sid); if (c2) c2.textContent = pnF(pnCpVal(r, cp));
+    }
+    pnRekap(); renderDashboardStats(); syncToCloud();
+}
+
+/* ---------- Input CP & TP ---------- */
+function pnRenderCp() {
+    const box = document.getElementById('cptp-box'); if (!box) return;
+    const dis = roleCanWrite('nilai') ? '' : 'disabled', cps = pnCps(pnS.mapel);
+    let h = pnTersedia ? '' : '<div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 font-semibold">Fitur ini belum aktif di database. Jalankan <code>update_v5_penilaian.sql</code> di Supabase SQL Editor, lalu muat ulang halaman.</div>';
+    h += `<div class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm flex flex-col sm:flex-row gap-3 sm:items-end">
+        <label class="text-[11px] font-bold text-slate-500 flex-1">Mata Pelajaran<select class="${SEL} w-full mt-1" onchange="pnPilih('mapel',this.value)">${pnOpts(pnS.mapel)}</select></label>
+        <button onclick="pnAddCp()" class="bg-indigo-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2.5 rounded-xl"><i class="fa-solid fa-plus mr-1"></i> Tambah CP</button></div>`;
+    h += cps.map((c, i) => `<div class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm space-y-3">
+        <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full">CP ${i + 1}</span>
+        <button onclick="pnDelCp(${c.id})" class="text-red-500 hover:text-red-700 text-xs"><i class="fa-solid fa-trash"></i> Hapus CP</button></div>
+        <textarea rows="3" ${dis} placeholder="Tulis Capaian Pembelajaran, mis. memahami dan menyelesaikan operasi hitung bilangan cacah sampai 10.000" class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" onchange="pnCpText(${c.id},this)">${pnEsc(c.cp)}</textarea>
+        <div class="space-y-2">${c.tps.map((t, j) => `<div class="flex items-center gap-2"><span class="text-[11px] font-bold text-slate-500 w-10 shrink-0">TP ${j + 1}</span>
+            <input type="text" ${dis} value="${pnEsc(t.t)}" placeholder="Tujuan pembelajaran" class="flex-1 min-w-0 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" onchange="pnTpText(${c.id},${t.id},this)">
+            <button onclick="pnDelTp(${c.id},${t.id})" class="text-red-400 hover:text-red-600 text-xs px-1"><i class="fa-solid fa-xmark"></i></button></div>`).join('')}</div>
+        <button onclick="pnAddTp(${c.id})" class="text-xs font-semibold text-indigo-700 hover:text-indigo-900"><i class="fa-solid fa-plus mr-1"></i> Tambah TP</button></div>`).join('') ||
+        '<div class="p-6 bg-white rounded-3xl border border-slate-200 text-sm text-slate-500 text-center">Belum ada CP untuk mapel ini. Klik <b>Tambah CP</b> atau tempel sekaligus di bawah.</div>';
+    h += `<details class="bg-white/95 p-4 rounded-3xl border border-slate-200/70 shadow-sm"><summary class="text-xs font-bold text-indigo-800 cursor-pointer">Cara cepat: tempel banyak CP &amp; TP sekaligus (dari Word/Excel)</summary>
+        <p class="text-[11px] text-slate-500 mt-2">Awali baris CP dengan <b>CP:</b> dan baris TP dengan <b>TP:</b> (nomor boleh ditulis). Contoh:<br><code>CP: Memahami bilangan cacah sampai 10.000<br>TP: Membaca dan menulis bilangan cacah<br>TP: Membandingkan bilangan cacah</code></p>
+        <textarea id="cptp-paste" rows="6" ${dis} class="w-full mt-2 border border-slate-200 rounded-xl p-3 text-sm"></textarea>
+        <button onclick="pnImpor()" class="mt-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-xl">Tambahkan ke ${pnMapelNama(pnS.mapel)}</button></details>`;
+    box.innerHTML = h;
+}
+function pnAddCp() { (db.cptp = db.cptp || []).push({ id: pnId(), mapel: pnS.mapel, cp: '', tps: [{ id: pnId(), t: '' }], urut: 0 }); pnRenderCp(); syncToCloud(); }
+function pnCpText(id, el) { const c = db.cptp.find((x) => x.id === id); if (c) { c.cp = el.value.trim(); syncToCloud(); } }
+function pnDelCp(id) {
+    if (!confirm('Hapus CP ini beserta semua TP dan nilai di dalamnya?')) return;
+    const c = db.cptp.find((x) => x.id === id); if (c) c.tps.forEach((t) => pnPurge(c.mapel, t.id));
+    db.cptp = db.cptp.filter((x) => x.id !== id); pnRenderCp(); syncToCloud();
+}
+function pnAddTp(cid) { const c = db.cptp.find((x) => x.id === cid); if (!c) return; c.tps.push({ id: pnId(), t: '' }); pnRenderCp(); syncToCloud(); }
+function pnTpText(cid, tid, el) { const c = db.cptp.find((x) => x.id === cid), t = c && c.tps.find((x) => x.id === tid); if (t) { t.t = el.value.trim(); syncToCloud(); } }
+function pnDelTp(cid, tid) {
+    if (!confirm('Hapus TP ini beserta nilainya?')) return;
+    const c = db.cptp.find((x) => x.id === cid); if (!c) return;
+    c.tps = c.tps.filter((t) => t.id !== tid); pnPurge(c.mapel, tid); pnRenderCp(); syncToCloud();
+}
+function pnPurge(m, tid) { Object.values((db.pn && db.pn[m]) || {}).forEach((r) => { if (r.tp) delete r.tp[tid]; }); }
+function pnImpor() {
+    const txt = (document.getElementById('cptp-paste').value || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); if (!txt.length) return;
+    let cur = null, nCp = 0, nTp = 0;
+    const mk = (t) => { cur = { id: pnId(), mapel: pnS.mapel, cp: t, tps: [], urut: 0 }; db.cptp.push(cur); nCp++; };
+    txt.forEach((ln) => {
+        let m = ln.match(/^cp\s*\d*\s*[:.\-–]\s*(.*)$/i);
+        if (m) { mk(m[1]); return; }
+        m = ln.match(/^tp\s*[\d.]*\s*[:.\-–]\s*(.*)$/i) || ln.match(/^[-•*]\s*(.*)$/) || ln.match(/^\d+[.)]\s*(.*)$/) || [0, ln];
+        if (!cur) mk(''); cur.tps.push({ id: pnId(), t: m[1] }); nTp++;
+    });
+    pnRenderCp(); syncToCloud(); alert(`Berhasil menambahkan ${nCp} CP dan ${nTp} TP.`);
+}
+
+/* ---------- Cetak: Rekap Nilai Akhir & Deskripsi ---------- */
+function pnCetakHtml() {
+    const m = window.pnCetakMapel || pnS.mapel, cps = pnCps(m), c = db.config || {};
+    const low = (s) => { s = String(s || '').trim().replace(/[.\s]+$/, ''); return /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
+    const desc = (x) => x ? `${pnPred(x.v)[2]} ${low(x.c.cp)}.` : '–';
+    const rows = db.siswa.map((s, idx) => {
+        const r = pnRec(m, s.id), f = pnFinal(m, s.id), v = cps.map((cp) => ({ c: cp, v: pnCpVal(r, cp) })).filter((x) => x.v !== null);
+        let hi = null, lo = null;
+        if (v.length) { hi = v.reduce((a, b) => b.v > a.v ? b : a); lo = v.reduce((a, b) => b.v <= a.v ? b : a); if (lo === hi) lo = null; }
+        const td = 'p-2 border border-slate-300 align-top';
+        return `<tr><td class="${td} text-center">${idx + 1}</td><td class="${td} font-bold">${pnEsc(s.nama)}</td><td class="${td} text-center font-extrabold">${pnF(f)}</td><td class="${td} text-center">${f === null ? '–' : pnPred(f)[1]}</td><td class="${td} whitespace-normal">${pnEsc(desc(hi))}</td><td class="${td} whitespace-normal">${pnEsc(desc(lo))}</td></tr>`;
+    }).join('');
+    const th = 'p-2 border border-slate-300';
+    return `<div class="text-center mb-4"><h3 class="font-bold text-sm uppercase text-slate-800">REKAP NILAI AKHIR &amp; DESKRIPSI CAPAIAN — ${pnEsc(pnMapelNama(m)).toUpperCase()}</h3>
+        <p class="text-xs text-slate-600">Kelas: ${pnEsc(c.kelas)} | Semester: ${pnEsc(c.semester)} | Tahun Ajaran: ${pnEsc(c.ta)}</p>
+        <div class="no-print mt-2"><select class="${SEL}" onchange="window.pnCetakMapel=this.value;renderCetak('nilai')">${pnOpts(m)}</select></div></div>
+        <table class="w-full text-xs text-left border-collapse border border-slate-300"><thead><tr class="bg-indigo-900 text-white font-bold text-center"><th class="${th} w-8">No</th><th class="${th} text-left">Nama Siswa</th><th class="${th}">Nilai Akhir</th><th class="${th}">Predikat</th><th class="${th} w-1/3">Deskripsi Nilai Tertinggi</th><th class="${th} w-1/3">Deskripsi Nilai Terendah</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+</script>
+
+<script>
     /* ==========================================================================
        LENTERA KELAS — LAPISAN SUPABASE (login, peran, penyimpanan data)
        Antarmuka lama tetap memakai objek `db`; lapisan ini memuat & menyimpannya
@@ -3779,17 +3868,17 @@ function renderPerilaku() {
        ========================================================================== */
 
     // >>> ISI DUA BARIS INI (Supabase > Project Settings > API) <<<
-    const SUPABASE_URL      = 'https://vgrfhlrgklwgdwdzfzhl.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_x_RkHcaiYsWmRioIqu2Xwg_5_gfmipi';   // kunci "anon / public", BUKAN service_role
+    const SUPABASE_URL      = 'https://GANTI-DENGAN-PROJECT-ANDA.supabase.co';
+    const SUPABASE_ANON_KEY = 'GANTI-DENGAN-ANON-PUBLIC-KEY';   // kunci "anon / public", BUKAN service_role
 
     const LOGO_SEKOLAH = 'data:image/png;base64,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';
 
     const ROLE_LABEL = { admin: 'Admin', kepsek: 'Kepala Sekolah', guru_kelas: 'Wali Kelas', guru_mapel: 'Guru Mapel', siswa: 'Siswa / Ortu' };
-    const TABLES = ['siswa', 'presensi', 'hafalan', 'perilaku', 'perkembangan', 'agenda', 'nilai', 'perangkat', 'saran', 'asesmen_ln'];
+    const TABLES = ['siswa', 'presensi', 'hafalan', 'perilaku', 'perkembangan', 'agenda', 'nilai', 'perangkat', 'saran', 'asesmen_ln', 'cp_tp', 'penilaian'];
     const PK = { siswa: ['id'], presensi: ['siswa_id', 'tanggal'], hafalan: ['siswa_id'], perilaku: ['id'], perkembangan: ['id'],
-                 agenda: ['id'], nilai: ['siswa_id', 'semester'], perangkat: ['id'], saran: ['id'], asesmen_ln: ['siswa_id', 'periode'] };
+                 agenda: ['id'], nilai: ['siswa_id', 'semester'], perangkat: ['id'], saran: ['id'], asesmen_ln: ['siswa_id', 'periode'], cp_tp: ['id'], penilaian: ['siswa_id', 'mapel', 'semester'] };
     const FETCH_ORDER = { siswa: ['id'], presensi: ['tanggal', 'siswa_id'], hafalan: ['siswa_id'], perilaku: ['id'], perkembangan: ['id'],
-                          agenda: ['id'], nilai: ['siswa_id', 'semester'], perangkat: ['id'], saran: ['id'], asesmen_ln: ['siswa_id', 'periode'] };
+                          agenda: ['id'], nilai: ['siswa_id', 'semester'], perangkat: ['id'], saran: ['id'], asesmen_ln: ['siswa_id', 'periode'], cp_tp: ['id'], penilaian: ['siswa_id', 'mapel'] };
     const DOMAIN_FUNCS = {
         siswa: ['openModalSiswa', 'editSiswa', 'saveSiswa', 'deleteSiswa', 'openModalImpor', 'prosesImpor'],
         presensi: ['setStatusPresensi', 'updateKetPresensi', 'setAllHadir', 'deletePresensiDate'],
@@ -3797,7 +3886,7 @@ function renderPerilaku() {
         perilaku: ['openModalPerilaku', 'savePerilaku', 'deletePerilaku'],
         perkembangan: ['openModalPerkembangan', 'savePerkembangan', 'deletePerkembangan'],
         agenda: ['openModalAgenda', 'saveAgenda', 'deleteAgenda'],
-        nilai: ['openModalNilai', 'saveNilai'],
+        nilai: ['openModalNilai', 'saveNilai', 'pnSet', 'pnAddCp', 'pnCpText', 'pnDelCp', 'pnAddTp', 'pnTpText', 'pnDelTp', 'pnImpor'],
         perangkat: ['openModalPerangkat', 'savePerangkat', 'deletePerangkat'],
         saran: ['openModalTanggapan', 'saveTanggapan'],
         lnum: ['lnCycle', 'lnSetLevel', 'lnSetAll', 'lnSaveCatatan']
@@ -3806,7 +3895,7 @@ function renderPerilaku() {
     let sb = null, me = null, schoolCfg = {}, kelasList = [], activeKelasId = null;
     let taList = [], taAktifId = null, semAktif = 'Ganjil', viewTaId = null, viewSem = 'Ganjil';
     const SEMESTERS = ['Ganjil', 'Genap'];
-    const SEM_TABLES = ['presensi', 'perilaku', 'perkembangan', 'agenda', 'saran'];
+    const SEM_TABLES = ['presensi', 'perilaku', 'perkembangan', 'agenda', 'saran', 'cp_tp', 'penilaian'];
     const taNama = (id) => (taList.find((t) => t.id === id) || {}).nama || '';
     const periodeAktifDilihat = () => !viewTaId || (viewTaId === taAktifId && viewSem === semAktif);
     let snapshot = {}, syncTimer = null, syncing = false, pendingSync = false, dirty = false;
@@ -3829,7 +3918,7 @@ function renderPerilaku() {
 
     function emptyDb() {
         return { config: buildConfig({}, ''), siswa: [], presensi: {}, hafalan: {}, perilaku: [], perkembangan: [],
-                 agenda: [], nilai: { Ganjil: {}, Genap: {} }, perangkat: [], saran: [], ln: {} };
+                 agenda: [], nilai: { Ganjil: {}, Genap: {} }, perangkat: [], saran: [], ln: {}, cptp: [], pn: {} };
     }
 
     /* ---------- tema & ukuran huruf ---------- */
@@ -3933,6 +4022,17 @@ function renderPerilaku() {
                 R.asesmen_ln.push({ siswa_id: Number(sid), periode: per, kelas_id: K, semester: lnSemester(per), data: dd, catatan: r.c || '' });
             });
         });
+        R.cp_tp = []; R.penilaian = [];
+        if (pnTersedia) {
+            R.cp_tp = (d.cptp || []).map((c) => ({ id: Number(c.id), kelas_id: K, semester: viewSem, mapel: c.mapel, cp: c.cp || '', tps: c.tps || [], urut: c.urut || 0 }));
+            Object.keys(d.pn || {}).forEach((m) => Object.keys(d.pn[m] || {}).forEach((sid) => {
+                if (!ids.has(Number(sid))) return;
+                const r = d.pn[m][sid] || {}, tp = {};
+                Object.keys(r.tp || {}).forEach((k) => { const e = r.tp[k]; if ((e.t || []).some((x) => x !== null) || e.uh !== null) tp[k] = e; });
+                if (!Object.keys(tp).length && (r.uas === null || r.uas === undefined)) return;
+                R.penilaian.push({ siswa_id: Number(sid), mapel: m, semester: viewSem, kelas_id: K, data: { tp: tp, uas: r.uas === undefined ? null : r.uas } });
+            }));
+        }
         return R;
     }
     const keyOf = (t, r) => PK[t].map((c) => r[c]).join('|');
@@ -3951,7 +4051,7 @@ function renderPerilaku() {
             if (table === 'asesmen_ln') q = q.or(`semester.eq.${viewSem},periode.eq.AWAL`);
             FETCH_ORDER[table].forEach((c) => { q = q.order(c); });
             const { data, error } = await q.range(from, from + step - 1);
-            if (error) { if (table === 'asesmen_ln') { lnTersedia = false; return []; } throw error; }
+            if (error) { if (table === 'asesmen_ln') { lnTersedia = false; return []; } if (table === 'cp_tp' || table === 'penilaian') { pnTersedia = false; return []; } throw error; }
             all = all.concat(data || []);
             if (!data || data.length < step) break;
             from += step;
@@ -3961,7 +4061,7 @@ function renderPerilaku() {
 
     async function loadKelasData(kelasId) {
         const kelasNama = (kelasList.find((k) => k.id === kelasId) || {}).nama || '';
-        lnTersedia = true;
+        lnTersedia = true; pnTersedia = true;
         const res = await Promise.all(TABLES.map((t) => fetchAll(t, kelasId)));
         const rows = {}; TABLES.forEach((t, i) => { rows[t] = res[i]; });
 
@@ -3986,7 +4086,9 @@ function renderPerilaku() {
             nilai: nilai,
             perangkat: rows.perangkat.map((r) => ({ id: Number(r.id), judul: r.judul, kategori: r.kategori, url: r.url })),
             saran: rows.saran.map(mapSaran),
-            ln: lnDariRows(rows.asesmen_ln)
+            ln: lnDariRows(rows.asesmen_ln),
+            cptp: rows.cp_tp.map((r) => ({ id: Number(r.id), mapel: r.mapel, cp: r.cp || '', tps: r.tps || [], urut: r.urut || 0 })),
+            pn: (() => { const o = {}; rows.penilaian.forEach((r) => { ((o[r.mapel] = o[r.mapel] || {})[r.siswa_id]) = { tp: (r.data && r.data.tp) || {}, uas: r.data ? r.data.uas : null }; }); return o; })()
         };
         activeKelasId = kelasId;
         selectedSiswaRekapId = db.siswa.length ? db.siswa[0].id : null;
