@@ -50,7 +50,6 @@
             #print-area { position: absolute; left: 0; top: 0; right: 0; overflow: visible !important; }
             html, body, #main-app, main, section { height: auto !important; overflow: visible !important; position: static !important; }
             .no-print { display: none !important; }
-            @page { margin: 1cm; }
         }
     
         /* Mobile Touch & Layout Enhancements */
@@ -88,6 +87,34 @@
         @media print { html.dark body { background: #fff !important; } }
 </style>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<style>
+/* ===== CETAK: tanpa tulisan URL/tanggal browser, tanpa garis kartu, huruf mudah dibaca ===== */
+.rapor-page { font-family: 'Times New Roman', Times, serif; color: #000; }
+.rapor-page, .rapor-page table, .rapor-page td, .rapor-page th, .rapor-page p { font-size: 11pt; line-height: 1.3; }
+.rapor-page h3 { font-size: 14pt; }
+.rapor-page table, .rapor-page td, .rapor-page th { border-color: #000; }
+@media print {
+    @page { size: A4 portrait; margin: 0; }          /* margin 0 = header/footer browser (judul, tanggal, URL) tidak tercetak */
+    @page wide { size: A4 landscape; margin: 0; }
+    body.print-wide { page: wide; }
+    #print-area { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; background: #fff !important; color: #000;
+                  padding: 0 14mm !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html.dark #print-area, html.dark #print-area .bg-white { background-color: #fff !important; color: #000 !important; }
+    /* ukuran huruf dokumen umum */
+    #print-area { --pf: 11pt; }
+    #print-area[data-doc="presensi"] { --pf: 8.5pt; }
+    #print-area[data-doc="leger"] { --pf: 9.5pt; }
+    #print-area table, #print-area th, #print-area td, #print-area p, #print-area li { font-size: var(--pf) !important; line-height: 1.3; }
+    #print-area h2 { font-size: 16pt !important; } #print-area h3 { font-size: 13pt !important; } #print-area h4 { font-size: 10.5pt !important; }
+    #print-area p[class*="text-[10px]"] { font-size: 8.5pt !important; }
+    /* rapor */
+    #print-area[data-rapor="1"] { font-family: 'Times New Roman', Times, serif; }
+    #print-area[data-rapor="1"] .rapor-page, #print-area[data-rapor="1"] .rapor-page * { font-size: 11pt !important; line-height: 1.3; }
+    #print-area[data-rapor="1"] .rapor-page h3 { font-size: 14pt !important; }
+    #print-area[data-rapor="1"] .rapor-page table, #print-area[data-rapor="1"] .rapor-page td, #print-area[data-rapor="1"] .rapor-page th { border-color: #000 !important; }
+    .rapor-page tr, .rapor-page .grid, .rapor-page table:not(.mapel-tbl) { break-inside: avoid; }
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col overflow-x-hidden">
 
@@ -3736,6 +3763,9 @@ function renderPerilaku() {
             }
 
             if (docType === 'lnum') bodyContent = lnCetakBody();
+            printArea.dataset.doc = docType;
+            printArea.dataset.rapor = bodyContent.indexOf('<!--RAW-->') === 0 ? '1' : '';
+            document.body.classList.toggle('print-wide', docType === 'presensi' || docType === 'leger');
             printArea.innerHTML = bodyContent.indexOf('<!--RAW-->') === 0 ? bodyContent : kopHeader + bodyContent + ttBlock;
         }
     </script>
@@ -3981,30 +4011,31 @@ function cdBlocks() {
 }
 function cdRows(tbl) {
     const rows = Array.from(tbl.rows), isHead = (r) => r.parentNode.tagName === 'THEAD' || Array.from(r.cells).every((c) => c.tagName === 'TH');
-    const cell = (c, head) => ({ text: cdTxt(c.textContent), cs: c.colSpan || 1, rs: c.rowSpan || 1, head: head,
+    const mhOf = (c) => { const v = c.style && c.style.height; return v ? (/cm/.test(v) ? parseFloat(v) * 10 : /px/.test(v) ? parseFloat(v) * 0.2646 : 0) : 0; };
+    const cell = (c, head) => ({ text: cdTxt(c.textContent), cs: c.colSpan || 1, rs: c.rowSpan || 1, head: head, mh: mhOf(c),
         center: head || /text-center/.test(c.className), bold: head || /font-(bold|extrabold|semibold)/.test(c.className) });
     return { head: rows.filter(isHead).map((r) => Array.from(r.cells).map((c) => cell(c, true))), body: rows.filter((r) => !isHead(r)).map((r) => Array.from(r.cells).map((c) => cell(c, false))) };
 }
 const cdMaxCols = (B) => Math.max(0, ...B.filter((b) => b.t === 'table').map((b) => { const r = b.el.rows[0]; return r ? Array.from(r.cells).reduce((n, c) => n + (c.colSpan || 1), 0) : 0; }));
 
 function cdWord(B) {
-    const land = cdMaxCols(B) > 7, gap = '<p style="margin:0">&nbsp;</p>';
+    const land = cdMaxCols(B) > 7, gap = '<p style="margin:0">&nbsp;</p>', rapor = !!(document.getElementById('print-area') || {}).dataset.rapor, ff = rapor ? "'Times New Roman',serif" : 'Arial,sans-serif';
     let h = '';
     B.forEach((b) => {
-        if (b.t === 'text') h += `<p style="margin:2pt 0;text-align:${b.center ? 'center' : 'left'};font-size:${b.bold ? 12 : 10}pt;${b.bold ? 'font-weight:bold;' : ''}">${cdEsc(b.text)}</p>`;
+        if (b.t === 'text') h += `<p style="margin:2pt 0;text-align:${b.center ? 'center' : 'left'};font-size:${b.bold ? 14 : 11}pt;${b.bold ? 'font-weight:bold;' : ''}">${cdEsc(b.text)}</p>`;
         else if (b.t === 'table') {
-            const r = cdRows(b.el), cell = (c) => `<${c.head ? 'th' : 'td'} ${c.cs > 1 ? `colspan="${c.cs}"` : ''} ${c.rs > 1 ? `rowspan="${c.rs}"` : ''} style="${b.plain ? 'border:none;' : 'border:1px solid #000;'}padding:3pt;font-size:9pt;${c.head ? 'background:#e5e7eb;' : ''}${c.bold ? 'font-weight:bold;' : ''}text-align:${c.center ? 'center' : 'left'};vertical-align:top">${cdEsc(c.text)}</${c.head ? 'th' : 'td'}>`;
-            h += '<table style="border-collapse:collapse;width:100%;margin:6pt 0">' + r.head.concat(r.body).map((row) => '<tr>' + row.map(cell).join('') + '</tr>').join('') + '</table>';
+            const r = cdRows(b.el), WD = [17, 2, 31, 17, 2, 31], cell = (c, i, n) => `<${c.head ? 'th' : 'td'} ${c.cs > 1 ? `colspan="${c.cs}"` : ''} ${c.rs > 1 ? `rowspan="${c.rs}"` : ''} style="${b.plain ? 'border:none;' : 'border:1px solid #000;'}padding:3pt;font-size:${land ? 9 : 11}pt;${b.plain && n === 6 ? 'width:' + WD[i] + '%;' : ''}${c.mh ? 'height:' + c.mh.toFixed(1) + 'mm;' : ''}${c.head ? 'background:#e5e7eb;' : ''}${c.bold ? 'font-weight:bold;' : ''}text-align:${c.center ? 'center' : 'left'};vertical-align:top">${cdEsc(c.text)}</${c.head ? 'th' : 'td'}>`;
+            h += '<table style="border-collapse:collapse;width:100%;margin:6pt 0">' + r.head.concat(r.body).map((row) => '<tr>' + row.map((c, i) => cell(c, i, row.length)).join('') + '</tr>').join('') + '</table>';
         } else if (b.t === 'break') {
             h += '<br clear="all" style="page-break-before:always">';
         } else {
-            h += '<table style="width:100%;margin-top:24pt;border-collapse:collapse"><tr>' + b.cols.map((c) => '<td style="width:' + Math.floor(100 / b.cols.length) + '%;text-align:center;vertical-align:top;font-size:10pt">' +
+            h += '<table style="width:100%;margin-top:24pt;border-collapse:collapse"><tr>' + b.cols.map((c) => '<td style="width:' + Math.floor(100 / b.cols.length) + '%;text-align:center;vertical-align:top;font-size:11pt">' +
                 c.map((x, i) => (i === 2 ? gap + gap + gap : '') + `<p style="margin:0">${cdEsc(x)}</p>`).join('') + '</td>').join('') + '</tr></table>';
         }
     });
     const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Dokumen</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
-<style>@page WordSection1{size:${land ? '29.7cm 21cm' : '21cm 29.7cm'};margin:1.5cm;mso-page-orientation:${land ? 'landscape' : 'portrait'}} div.WordSection1{page:WordSection1} body{font-family:Arial,sans-serif}</style></head><body><div class="WordSection1">${h}</div></body></html>`;
+<style>@page WordSection1{size:${land ? '29.7cm 21cm' : '21cm 29.7cm'};margin:1.5cm;mso-page-orientation:${land ? 'landscape' : 'portrait'}} div.WordSection1{page:WordSection1} body{font-family:${ff}}</style></head><body><div class="WordSection1">${h}</div></body></html>`;
     cdSave(new Blob(['\ufeff', doc], { type: 'application/msword;charset=utf-8' }), cdName('doc'));
 }
 function cdExcel(B) {
@@ -4029,21 +4060,24 @@ async function cdPdf(B) {
     }
     const doc = new window.jspdf.jsPDF({ orientation: cdMaxCols(B) > 7 ? 'l' : 'p', unit: 'mm', format: 'a4' });
     const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 12; let y = M + 4;
+    const land = cdMaxCols(B) > 7, rapor = !!(document.getElementById('print-area') || {}).dataset.rapor, FT = rapor ? 'times' : 'helvetica', FS = land ? 8 : 10, Wt = W - 2 * M;
     const need = (n) => { if (y + n > H - M) { doc.addPage(); y = M + 4; } };
     B.forEach((b) => {
         if (b.t === 'text') {
-            doc.setFont('helvetica', b.bold ? 'bold' : 'normal'); doc.setFontSize(b.bold ? 12 : 9.5);
-            doc.splitTextToSize(cdLatin(b.text), W - 2 * M).forEach((l) => { need(6); doc.text(l, b.center ? W / 2 : M, y, { align: b.center ? 'center' : 'left' }); y += b.bold ? 5.5 : 4.6; });
+            doc.setFont(FT, b.bold ? 'bold' : 'normal'); doc.setFontSize(b.bold ? 13 : 10.5);
+            doc.splitTextToSize(cdLatin(b.text), W - 2 * M).forEach((l) => { need(6); doc.text(l, b.center ? W / 2 : M, y, { align: b.center ? 'center' : 'left' }); y += b.bold ? 6 : 5; });
         } else if (b.t === 'table') {
-            const r = cdRows(b.el), mk = (c) => ({ content: cdLatin(c.text), colSpan: c.cs, rowSpan: c.rs, styles: { halign: c.center ? 'center' : 'left', fontStyle: c.bold ? 'bold' : 'normal' } });
+            const r = cdRows(b.el), mk = (c) => ({ content: cdLatin(c.text), colSpan: c.cs, rowSpan: c.rs, styles: Object.assign({ halign: c.center ? 'center' : 'left', fontStyle: c.bold ? 'bold' : 'normal' }, c.mh ? { minCellHeight: c.mh } : {}) });
+            const six = b.plain && r.body[0] && r.body[0].length === 6, wd = [0.17, 0.02, 0.31, 0.17, 0.02, 0.31];
             doc.autoTable({ head: r.head.map((row) => row.map(mk)), body: r.body.map((row) => row.map(mk)), startY: y + 2, margin: { left: M, right: M }, theme: b.plain ? 'plain' : 'grid',
-                styles: { fontSize: 8, cellPadding: 1.6, lineColor: [0, 0, 0], lineWidth: 0.1, textColor: 20, overflow: 'linebreak', valign: 'top' }, headStyles: { fillColor: [229, 231, 235], textColor: 20 } });
+                styles: { font: FT, fontSize: FS, cellPadding: b.plain ? 0.8 : 1.6, lineColor: [0, 0, 0], lineWidth: b.plain ? 0 : 0.1, textColor: 20, overflow: 'linebreak', valign: 'top' },
+                columnStyles: six ? { 0: { cellWidth: Wt * wd[0] }, 1: { cellWidth: Wt * wd[1] }, 2: { cellWidth: Wt * wd[2] }, 3: { cellWidth: Wt * wd[3] }, 4: { cellWidth: Wt * wd[4] }, 5: { cellWidth: Wt * wd[5] } } : {}, headStyles: { fillColor: [229, 231, 235], textColor: 20 } });
             y = doc.lastAutoTable.finalY + 4;
         } else if (b.t === 'break') {
             doc.addPage(); y = M + 4;
         } else {
             need(45); y += 8; const cw = (W - 2 * M) / b.cols.length; let ymax = y;
-            b.cols.forEach((c, i) => { let yy = y; c.forEach((x, j) => { if (j === 2) yy += 16; doc.setFont('helvetica', j === 2 ? 'bold' : 'normal'); doc.setFontSize(9.5); doc.text(cdLatin(x), M + cw * i + cw / 2, yy, { align: 'center' }); yy += 5; }); ymax = Math.max(ymax, yy); });
+            b.cols.forEach((c, i) => { let yy = y; c.forEach((x, j) => { if (j === 2) yy += 16; doc.setFont(FT, j === 2 ? 'bold' : 'normal'); doc.setFontSize(10.5); doc.text(cdLatin(x), M + cw * i + cw / 2, yy, { align: 'center' }); yy += 5; }); ymax = Math.max(ymax, yy); });
             y = ymax;
         }
     });
@@ -4176,21 +4210,21 @@ function rpHtml(s) {
         if (x[0] === 'seni') rows += `<tr><td rowspan="3" class="${tc}">${no}</td><td colspan="3" class="${td} bg-slate-200">${x[1]}</td></tr><tr><td rowspan="2" class="${td}">a. ${pnEsc(rk.seni || 'Seni Rupa')}</td><td rowspan="2" class="${tc}">${nil}</td><td class="${cap}">${pnEsc(cp.hi)}</td></tr><tr><td class="${cap}">${pnEsc(cp.lo)}</td></tr>`;
         else rows += `<tr><td rowspan="2" class="${tc}">${no}</td><td rowspan="2" class="${td}">${x[1]}</td><td rowspan="2" class="${tc}">${nil}</td><td class="${cap}">${pnEsc(cp.hi)}</td></tr><tr><td class="${cap}">${pnEsc(cp.lo)}</td></tr>`;
     });
-    const box = (t, b) => `<table class="w-full border-collapse border border-slate-400 text-xs mt-3"><thead><tr><th class="${td} bg-slate-200 text-center font-bold">${t}</th></tr></thead><tbody><tr><td class="${td} text-justify">${b}</td></tr></tbody></table>`;
+    const box = (t, b, hh) => `<table class="w-full border-collapse border border-slate-400 text-xs mt-3"><thead><tr><th class="${td} bg-slate-200 text-center font-bold">${t}</th></tr></thead><tbody><tr><td class="${td} text-justify"${hh ? ` style="height:${hh}"` : ''}>${b}</td></tr></tbody></table>`;
     const ek = (d.ekskul || []).filter((e) => e && e.n);
     const ekRows = (ek.length ? ek : [{ n: '-', k: '-' }]).map((e, i) => `<tr><td class="${tc}">${ek.length ? i + 1 : '-'}</td><td class="${td}">${pnEsc(e.n)}</td><td class="${td}">${pnEsc(e.k || '')}</td></tr>`).join('');
     const ab = rpAbsen(s.id), tk = rpTingkat(c.kelas), opts = tk === 6 ? ['LULUS', 'TIDAK LULUS'] : ['NAIK KELAS', 'TINGGAL KELAS'];
     const kep = sem === 2 ? box('Keputusan', `Berdasarkan pencapaian kompetensi pada semester ke-1 dan ke-2, murid dinyatakan: <b>${d.keputusan ? opts[d.keputusan === 'b' ? 1 : 0] : '……………………'}</b>`) : '';
-    const hd = (a, b, c2, d2) => `<tr><td>${a}</td><td>:</td><td class="font-bold">${b}</td><td>${c2}</td><td>:</td><td>${d2}</td></tr>`;
+    const hd = (a, b, c2, d2) => `<tr><td class="py-0.5 align-top">${a}</td><td class="py-0.5 align-top">:</td><td class="py-0.5 align-top font-bold">${b}</td><td class="py-0.5 align-top">${c2}</td><td class="py-0.5 align-top">:</td><td class="py-0.5 align-top">${d2}</td></tr>`;
     return `<div class="rapor-page" style="font-family:'Times New Roman',Times,serif">
         <h3 class="text-center font-bold text-sm mb-3">LAPORAN HASIL BELAJAR (RAPOR)</h3>
-        <table class="no-border w-full text-xs mb-3"><tbody>${hd('Nama Murid', pnEsc(s.nama), 'Kelas', pnEsc(c.kelas))}${hd('NISN', pnEsc(s.nisn), 'Fase', rpFase(c.kelas))}${hd('Nama Sekolah', pnEsc(String(c.sekolah || '').toUpperCase()), 'Semester', sem)}${hd('Alamat Sekolah', pnEsc(c.alamat), 'Tahun Ajaran', pnEsc(String(c.ta || '').replace('/', ' - ')))}</tbody></table>
-        <table class="w-full border-collapse border border-slate-400 text-xs"><thead><tr class="bg-slate-200"><th class="${td} text-center w-8">No.</th><th class="${td} text-center">Mata Pelajaran</th><th class="${td} text-center w-16">Nilai Akhir</th><th class="${td} text-center">Capaian Kompetensi</th></tr></thead><tbody>${rows}</tbody></table>
+        <table class="no-border w-full text-xs mb-3" style="table-layout:fixed"><colgroup><col style="width:17%"><col style="width:2%"><col style="width:31%"><col style="width:17%"><col style="width:2%"><col style="width:31%"></colgroup><tbody>${hd('Nama Murid', pnEsc(s.nama), 'Kelas', pnEsc(c.kelas))}${hd('NISN', pnEsc(s.nisn), 'Fase', rpFase(c.kelas))}${hd('Nama Sekolah', pnEsc(String(c.sekolah || '').toUpperCase()), 'Semester', sem)}${hd('Alamat Sekolah', pnEsc(c.alamat), 'Tahun Ajaran', pnEsc(String(c.ta || '').replace('/', ' - ')))}</tbody></table>
+        <table class="mapel-tbl w-full border-collapse border border-slate-400 text-xs"><thead><tr class="bg-slate-200"><th class="${td} text-center w-8">No.</th><th class="${td} text-center">Mata Pelajaran</th><th class="${td} text-center w-16">Nilai Akhir</th><th class="${td} text-center">Capaian Kompetensi</th></tr></thead><tbody>${rows}</tbody></table>
         ${box('Kokurikuler', pnEsc(d.koku || rk.koku || '-'))}
         <table class="w-full border-collapse border border-slate-400 text-xs mt-3"><thead><tr class="bg-slate-200"><th class="${td} text-center w-8">No.</th><th class="${td} text-center">Ekstrakurikuler</th><th class="${td} text-center">Keterangan</th></tr></thead><tbody>${ekRows}</tbody></table>
         ${box('Catatan Wali Kelas', pnEsc(d.catatan || '-'))}
         <table class="border-collapse border border-slate-400 text-xs mt-3" style="width:40%"><thead><tr><th colspan="2" class="${td} bg-slate-200 text-center font-bold">Ketidakhadiran</th></tr></thead><tbody><tr><td class="${td}">Sakit</td><td class="${td}">: ${ab.s} hari</td></tr><tr><td class="${td}">Izin</td><td class="${td}">: ${ab.i} hari</td></tr><tr><td class="${td}">Tanpa Keterangan</td><td class="${td}">: ${ab.a} hari</td></tr></tbody></table>
-        ${kep}${box('Tanggapan Orang Tua/ Wali Murid', pnEsc(d.tanggapan || ''))}
+        ${kep}${box('Tanggapan Orang Tua/ Wali Murid', pnEsc(d.tanggapan || ''), '4cm')}
         <div class="grid grid-cols-3 gap-4 mt-6 text-center text-xs"><div><p>&nbsp;</p><p class="mb-12">Orang Tua/Wali Murid</p><p>(..............................)</p><p>&nbsp;</p></div>
         <div><p>&nbsp;</p><p class="mb-12">Kepala Sekolah</p><p class="font-bold underline">${pnEsc(c.kepsekNama)}</p><p>NIP. ${pnEsc(c.kepsekNip)}</p></div>
         <div><p>${pnEsc(c.kota)}, ${rpTanggal()}</p><p class="mb-12">Wali Kelas</p><p class="font-bold underline">${pnEsc(c.guruNama)}</p><p>NIP. ${pnEsc(c.guruNip)}</p></div></div></div>`;
@@ -4278,6 +4312,22 @@ function hapusLibur() {
     lbRange(a, b).forEach((t) => { if (db.libur && db.libur[t]) { delete db.libur[t]; n++; } });
     mdClose('modal-libur'); renderPresensi(); syncToCloud(true); alert(n ? `${n} hari libur dihapus.` : 'Tidak ada libur pada rentang tersebut.');
 }
+</script>
+
+<script>
+/* Bingkai cetak: margin atas/bawah berulang di setiap halaman (karena @page margin = 0) */
+window.addEventListener('beforeprint', () => {
+    const a = document.getElementById('print-area');
+    if (!a || a.dataset.framed || !a.textContent.trim()) return;
+    a.dataset.framed = '1'; a.dataset.orig = a.innerHTML;
+    const sp = '<div style="height:12mm"></div>', z = 'style="padding:0;border:0"';
+    a.innerHTML = `<table style="width:100%;border-collapse:collapse;border:0"><thead><tr><td ${z}>${sp}</td></tr></thead><tfoot><tr><td ${z}>${sp}</td></tr></tfoot><tbody><tr><td ${z}>${a.dataset.orig}</td></tr></tbody></table>`;
+});
+window.addEventListener('afterprint', () => {
+    const a = document.getElementById('print-area');
+    if (!a || !a.dataset.framed) return;
+    a.innerHTML = a.dataset.orig; delete a.dataset.framed; delete a.dataset.orig;
+});
 </script>
 
 <script>
